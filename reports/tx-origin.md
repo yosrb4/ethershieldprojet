@@ -35,3 +35,10 @@ aucune action volontaire de sa part au niveau du contrat.
 
 ## Validation
 A completer en etape 5/retest.
+
+## Validation (etape 5/retest) - COMPLETE
+- test_ExploitFailsOnSecureWallet() : PASS -> l'exploit echoue (revert)
+  grace au remplacement de tx.origin par msg.sender
+- test_HonestTransferStillWorks() : PASS -> un transfert honnete
+  par le vrai proprietaire fonctionne toujours
+- Conclusion : la faille tx.origin est corrigee.
