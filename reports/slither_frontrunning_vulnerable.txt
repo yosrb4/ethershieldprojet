@@ -1,0 +1,26 @@
+'forge clean' running (wd: /home/amal/ethershieldprojet)
+'forge config --json' running
+'forge build --build-info --deny never --skip ./test/** ./script/** --force' running (wd: /home/amal/ethershieldprojet)
+INFO:Detectors:
+Detector: arbitrary-send-eth
+VulnerableReward.solve(string) (src/05-frontrunning/VulnerableReward.sol#17-29) sends eth to arbitrary user
+	Dangerous calls:
+	- (ok,None) = msg.sender.call{value: reward}() (src/05-frontrunning/VulnerableReward.sol#26-28)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#functions-that-send-ether-to-arbitrary-destinations
+INFO:Detectors:
+Detector: locked-ether
+Contract locking ether found:
+	Contract Attacker (src/05-frontrunning/Attacker.sol#8-21) has payable functions:
+	 - Attacker.receive() (src/05-frontrunning/Attacker.sol#20-21)
+	But does not have a function to withdraw the ether
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#contracts-that-lock-ether
+INFO:Detectors:
+Detector: low-level-calls
+Low level call in VulnerableReward.solve(string) (src/05-frontrunning/VulnerableReward.sol#17-29):
+	- (ok,None) = msg.sender.call{value: reward}() (src/05-frontrunning/VulnerableReward.sol#26-28)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+INFO:Detectors:
+Detector: immutable-states
+Attacker.target (src/05-frontrunning/Attacker.sol#9-10) should be immutable 
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-immutable
+INFO:Slither:. analyzed (2 contracts with 102 detectors), 4 result(s) found
