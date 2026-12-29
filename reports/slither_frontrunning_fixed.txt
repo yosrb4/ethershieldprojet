@@ -1,0 +1,21 @@
+'forge clean' running (wd: /home/amal/ethershieldprojet)
+'forge config --json' running
+'forge build --build-info --deny never --skip ./test/** ./script/** --force' running (wd: /home/amal/ethershieldprojet)
+INFO:Detectors:
+Detector: incorrect-equality
+SecureReward.reveal(string,bytes32) (src/05-frontrunning/SecureReward.sol#31-46) uses a dangerous strict equality:
+	- require(bool,string)(c.hash == keccak256(bytes)(abi.encode(msg.sender,solution,salt)),Commit invalide) (src/05-frontrunning/SecureReward.sol#37-38)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-strict-equalities
+INFO:Detectors:
+Detector: locked-ether
+Contract locking ether found:
+	Contract AttackerSecure (src/05-frontrunning/AttackerSecure.sol#8-26) has payable functions:
+	 - AttackerSecure.receive() (src/05-frontrunning/AttackerSecure.sol#23-26)
+	But does not have a function to withdraw the ether
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#contracts-that-lock-ether
+INFO:Detectors:
+Detector: low-level-calls
+Low level call in SecureReward.reveal(string,bytes32) (src/05-frontrunning/SecureReward.sol#31-46):
+	- (ok,None) = msg.sender.call{value: reward}() (src/05-frontrunning/SecureReward.sol#43-45)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+INFO:Slither:. analyzed (4 contracts with 102 detectors), 3 result(s) found
