@@ -14,7 +14,7 @@ contract TxOriginSecureTest is Test {
 
     function setUp() public {
         vm.deal(owner, 10 ether);
-        vm.prank(owner);
+        vm.prank(owner, owner);
         wallet = new SecureWallet{value: 10 ether}();
 
         vm.prank(hacker);
@@ -25,7 +25,7 @@ contract TxOriginSecureTest is Test {
     function test_ExploitFailsOnSecureWallet() public {
         assertEq(wallet.totalBalance(), 10 ether);
 
-        vm.prank(owner);
+        vm.prank(owner, owner);
         vm.expectRevert("Pas le proprietaire");
         attacker.claimReward();
 
@@ -35,7 +35,7 @@ contract TxOriginSecureTest is Test {
 
     /// @notice Le owner peut toujours retirer normalement
     function test_HonestTransferStillWorks() public {
-        vm.prank(owner);
+        vm.prank(owner, owner);
         wallet.transfer(payable(owner));
 
         assertEq(wallet.totalBalance(), 0);

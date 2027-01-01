@@ -15,7 +15,7 @@ contract TxOriginTest is Test {
     function setUp() public {
         // Le owner deploie son wallet avec 10 ETH dedans
         vm.deal(owner, 10 ether);
-        vm.prank(owner);
+        vm.prank(owner, owner);
         wallet = new VulnerableWallet{value: 10 ether}();
 
         assertEq(wallet.totalBalance(), 10 ether);
@@ -33,7 +33,7 @@ contract TxOriginTest is Test {
 
         // L'owner clique sur le "piege" (ex: faux site, bouton cadeau)
         // sans savoir que ca va declencher le vol
-        vm.prank(owner);
+        vm.prank(owner, owner);
         attacker.claimReward();
 
         // Le wallet est vide : les fonds sont partis chez l'attaquant
